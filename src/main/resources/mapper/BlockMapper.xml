@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.p1ayr1.indexer.mapper.BlockMapper">
+
+    <resultMap id="BlockResultMap"
+               type="com.p1ayr1.indexer.entity.Block">
+
+        <id property="id"
+            column="id"/>
+
+        <result property="blockNumber"
+                column="block_number"/>
+
+        <result property="blockHash"
+                column="block_hash"/>
+
+        <result property="parentHash"
+                column="parent_hash"/>
+
+        <result property="blockTimestamp"
+                column="block_timestamp"/>
+
+        <result property="transactionCount"
+                column="transaction_count"/>
+
+        <result property="gasLimit"
+                column="gas_limit"/>
+
+        <result property="gasUsed"
+                column="gas_used"/>
+
+        <result property="baseFeePerGas"
+                column="base_fee_per_gas"/>
+
+        <result property="blobGasUsed"
+                column="blob_gas_used"/>
+
+        <result property="excessBlobGas"
+                column="excess_blob_gas"/>
+
+        <result property="canonical"
+                column="canonical"/>
+
+        <result property="finalized"
+                column="finalized"/>
+
+        <result property="indexedAt"
+                column="indexed_at"/>
+
+    </resultMap>
+
+
+    <insert id="insert"
+            parameterType="com.p1ayr1.indexer.entity.Block">
+
+        INSERT INTO blocks (
+        block_number,
+        block_hash,
+        parent_hash,
+        block_timestamp,
+        transaction_count,
+        gas_limit,
+        gas_used,
+        base_fee_per_gas,
+        blob_gas_used,
+        excess_blob_gas,
+        canonical,
+        finalized,
+        indexed_at
+        )
+        VALUES (
+        #{blockNumber},
+        #{blockHash},
+        #{parentHash},
+        #{blockTimestamp},
+        #{transactionCount},
+        #{gasLimit},
+        #{gasUsed},
+        #{baseFeePerGas},
+        #{blobGasUsed},
+        #{excessBlobGas},
+        #{canonical},
+        #{finalized},
+        #{indexedAt}
+        )
+
+        ON CONFLICT (block_hash)
+        DO NOTHING
+
+    </insert>
+
+
+</mapper>

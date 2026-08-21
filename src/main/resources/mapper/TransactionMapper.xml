@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.p1ayr1.indexer.mapper.TransactionMapper">
+
+    <resultMap id="TransactionResultMap"
+               type="com.p1ayr1.indexer.entity.Transaction">
+
+        <id property="id"
+            column="id"/>
+
+        <result property="txHash"
+                column="tx_hash"/>
+
+        <result property="blockNumber"
+                column="block_number"/>
+
+        <result property="blockHash"
+                column="block_hash"/>
+
+        <result property="transactionIndex"
+                column="transaction_index"/>
+
+        <result property="fromAddress"
+                column="from_address"/>
+
+        <result property="toAddress"
+                column="to_address"/>
+
+        <result property="nonce"
+                column="nonce"/>
+
+        <result property="value"
+                column="value"/>
+
+        <result property="gasLimit"
+                column="gas_limit"/>
+
+        <result property="gasPrice"
+                column="gas_price"/>
+
+        <result property="input"
+                column="input"/>
+
+        <result property="type"
+                column="type"/>
+
+        <result property="chainId"
+                column="chain_id"/>
+
+        <result property="indexedAt"
+                column="indexed_at"/>
+
+    </resultMap>
+
+
+    <insert id="insert"
+            parameterType="com.p1ayr1.indexer.entity.Transaction">
+
+        INSERT INTO transactions (
+        tx_hash,
+        block_number,
+        block_hash,
+        transaction_index,
+        from_address,
+        to_address,
+        nonce,
+        value,
+        gas_limit,
+        gas_price,
+        input,
+        type,
+        chain_id,
+        indexed_at
+        )
+        VALUES (
+        #{txHash},
+        #{blockNumber},
+        #{blockHash},
+        #{transactionIndex},
+        #{fromAddress},
+        #{toAddress},
+        #{nonce},
+        #{value},
+        #{gasLimit},
+        #{gasPrice},
+        #{input},
+        #{type},
+        #{chainId},
+        #{indexedAt}
+        )
+
+        ON CONFLICT (tx_hash)
+        DO NOTHING
+
+    </insert>
+
+
+</mapper>
